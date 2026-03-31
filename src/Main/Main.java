@@ -1,0 +1,142 @@
+package Main;
+import java.time.LocalDateTime;
+import java.util.Scanner;
+import SistemaEventos.SistemaEventos;
+import cadastroUsuario.EmpresaPessoa;
+import CategoriaEvento.Categorias;
+import CadastroEventos.CadastroEventos;
+
+public class Main {
+
+	public static void main(String[] args) {
+
+		Scanner scan = new Scanner(System.in);
+		SistemaEventos sistema = new SistemaEventos();
+		
+		sistema.carregarEventos();
+		
+		int opcao;
+		
+		do {
+			System.out.println("--- AMBIENTE DE EVENTOS ---");
+			System.out.println("1 - Cadastrar evento");
+			System.out.println("2 - Cadastrar participante");
+			System.out.println("3 - Listar eventos");
+			System.out.println("4 - Eventos passados");
+			System.out.println("5 - Eventos ocorrendo agora");
+			System.out.println("0 - Sair");
+			
+			opcao = scan.nextInt();
+			scan.nextLine();
+			
+			switch (opcao) {
+			case 1:
+				System.out.print("Nome: ");
+				String nome = scan.nextLine();
+
+				System.out.print("Responsável: ");
+				String responsavel = scan.nextLine();
+
+				System.out.print("Categoria (FESTIVAL, ESPORTIVO, CULINARIA, CULTURAL, NEGOCIOS, EDUCACIONAL, OUTROS)");
+				Categorias categoria = Categorias.valueOf(scan.nextLine().toUpperCase());
+
+				System.out.print("Local: ");
+				String local = scan.nextLine();
+
+				System.out.print("Ano: ");
+				int ano = scan.nextInt();
+				
+				System.out.print("Mês: ");
+				int mes = scan.nextInt();
+
+				System.out.print("Dia: ");
+				int dia = scan.nextInt();
+				
+				System.out.print("Hora: ");
+				int hora = scan.nextInt();
+				
+				scan.nextLine();
+				
+				System.out.print("Descrição: ");
+				String descricao = scan.nextLine();
+				
+				LocalDateTime data = LocalDateTime.of(ano, mes, dia, hora, 0);
+				
+				CadastroEventos evento = new CadastroEventos(nome, descricao, responsavel, categoria, local, data);
+				
+				sistema.adicionarEvento(evento);
+				
+				break;
+
+			case 2:
+
+			    System.out.println("Escolha um evento:");
+			    for (int i = 0; i < sistema.listarEvento().size(); i++) {
+			        System.out.println(i + " - " + sistema.listarEvento().get(i).getNome());
+			    }
+
+			    int idxEvento = scan.nextInt();
+			    scan.nextLine();
+
+			    CadastroEventos eventoEscolhido = sistema.listarEvento().get(idxEvento);
+
+			    System.out.print("Nome participante: ");
+			    String nomeParticipante = scan.nextLine();
+
+			    System.out.print("CPF/CNPJ: ");
+			    String cpfpj = scan.nextLine();
+			    
+			    System.out.print("Email: ");
+			    String email = scan.nextLine();
+			    
+			    System.out.print("Telefone: ");
+			    String telefone = scan.nextLine();
+			    
+			    System.out.print("Estado: ");
+			    String estado = scan.nextLine();
+			    
+			    System.out.print("Cidade: ");
+			    String cidade = scan.nextLine();
+			    
+			    System.out.print("Bairro: ");
+			    String bairro = scan.nextLine();
+
+			    System.out.print("Numero: ");
+			    String numero = scan.nextLine();
+			    
+			    System.out.print("Complemento: ");
+			    String complemento = scan.nextLine();
+			    
+			    EmpresaPessoa pessoa = new EmpresaPessoa(nomeParticipante, cpfpj, email, telefone, estado, cidade, bairro, numero, 
+			    		complemento);
+
+			    eventoEscolhido.adicionarParticipante(pessoa);
+
+			    System.out.println("Participante adicionado!");
+
+			    break;
+			    
+			case 3:
+				sistema.ordenarEventos();
+				
+				for (CadastroEventos e : sistema.listarEvento()) {
+					System.out.println(e);
+				}
+				break;
+				
+			case 4:
+				sistema.mostrarEventosPassados();
+				break;
+				
+			case 5:
+				sistema.mostrarEventoOcorrendoAgora();
+				break;
+				
+			}
+		} while (opcao !=0);
+		
+		sistema.salvarEventos();
+		System.out.println("Sistema encerrado.");	
+	}
+
+}
