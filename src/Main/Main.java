@@ -13,10 +13,15 @@ public class Main {
 
 	public static void main(String[] args) {
 
+		String cpf = null;
+		String idade = null;
+		String cnpj = null;
+		String ie = null;
+
 		Scanner scan = new Scanner(System.in);
 		SistemaEventos sistema = new SistemaEventos();
 
-		sistema.carregarEventos();
+		sistema.carregarTudo();
 
 		int opcao;
 
@@ -88,11 +93,24 @@ public class Main {
 				System.out.println("1 - Pessoa Física");
 				System.out.println("2 - Pessoa Jurídica");
 
-				int TipoPessoa = scan.nextInt();
+				int tipoPessoa = scan.nextInt();
 				scan.nextLine();
 
 				System.out.print("Nome participante: ");
 				String nomeParticipante = scan.nextLine();
+
+				if (tipoPessoa == 1) {
+					System.out.println("CPF: ");
+					cpf = scan.nextLine();
+					System.out.println("Idade: ");
+					idade = scan.nextLine();
+				} else {
+					System.out.println("CNPJ: ");
+					cnpj = scan.nextLine();
+					System.out.println("IE: ");
+					ie = scan.nextLine();
+
+				}
 
 				System.out.print("Email: ");
 				String email = scan.nextLine();
@@ -117,18 +135,10 @@ public class Main {
 
 				EmpresaPessoa pessoa;
 
-				if (TipoPessoa == 1) {
-					System.out.println("CPF: ");
-					String cpf = scan.nextLine();
-					System.out.println("Idade: ");
-					String idade = scan.nextLine();
+				if (tipoPessoa == 1) {
 					pessoa = new PessoaFisica(nomeParticipante, cpf, idade, email, estado, cidade, bairro, numero,
 							complemento, telefone);
 				} else {
-					System.out.println("CNPJ: ");
-					String cnpj = scan.nextLine();
-					System.out.println("IE: ");
-					String ie = scan.nextLine();
 					pessoa = new PessoaJuridica(nomeParticipante, cnpj, ie, email, estado, cidade, bairro, numero,
 							complemento, telefone);
 				}
@@ -177,6 +187,8 @@ public class Main {
 		} while (opcao != 0);
 
 		sistema.salvarEventos();
+		sistema.salvarParticipante();
+		scan.close();
 		System.out.println("Sistema encerrado.");
 	}
 

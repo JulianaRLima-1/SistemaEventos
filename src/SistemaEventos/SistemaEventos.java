@@ -42,6 +42,8 @@ public class SistemaEventos {
 			if (e.getDataHora().getHour() == agora.getHour()) {
 				System.out.println("Evento acontecendo agora:");
 				System.out.println(e);
+			} else {
+				System.out.println("Sem eventos ocorrendo no momento!");
 			}
 		}
 	}
