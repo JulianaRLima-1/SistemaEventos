@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import CadastroEventos.CadastroEventos;
+import PessoaFisica.PessoaFisica;
+import PessoaJuridica.PessoaJuridica;
 import cadastroUsuario.EmpresaPessoa;
 
 public class SistemaEventos {
@@ -78,11 +80,40 @@ public class SistemaEventos {
 	public void salvarParticipante() {
 
 		try (BufferedWriter writer = new BufferedWriter(new FileWriter("participante.data"))) {
+			
 			for (CadastroEventos e : eventos) {
 				for (EmpresaPessoa p : e.getParticipantes()) {
-					writer.write(e.getNome() + ";" + p.getNome() + ";" + p.getEmail() + ";" + p.getTelefone() + ";"
-							+ p.getEstado() + ";" + p.getCidade() + ";" + p.getBairro() + ";" + p.getComplemento() + ";"
-							+ p.getNumero());
+					
+					String tipo = p.getClass().getSimpleName();
+					
+					String documento = "";
+					String extra = "";
+					
+					if (p instanceof PessoaFisica) {
+						PessoaFisica pf = (PessoaFisica) p;
+						documento = pf.getCpf();
+						extra = pf.getIdade();
+					} 
+					else
+					 if (p instanceof PessoaJuridica) {
+						PessoaJuridica pj = (PessoaJuridica) p;
+						documento = pj.getCnpj();
+						extra = pj.getIe();	
+					}
+					
+					writer.write(
+							e.getNome() + ";" + 
+					        tipo + ";" + 
+						    p.getNome() + ";" +
+					        documento + ";" +
+						    extra + ";" +
+						    p.getEmail() + ";" + 
+					        p.getTelefone() + ";" +
+							p.getEstado() + ";" + 
+					        p.getCidade() + ";" + 
+							p.getBairro() + ";" + 
+					        p.getComplemento() + ";" +
+							p.getNumero());
 					writer.newLine();
 				}
 			}
@@ -109,19 +140,45 @@ public class SistemaEventos {
 					continue;
 
 				String nomeEvento = dados[0];
-				String nomeParticipante = dados[1];
-				String cpfpj = dados[2];
-				String IdadeIE = dados[3];
-				String email = dados[4];
-				String telefone = dados[5];
-				String estado = dados[6];
-				String cidade = dados[7];
-				String bairro = dados[8];
-				String complemento = dados[9];
-				String numero = dados[10];
+				String tipo = dados[1];
+				String nomeParticipante = dados[2];
+				String documento = dados[3];
+				String extra = dados[4];
+				String email = dados[5];
+				String telefone = dados[6];
+				String estado = dados[7];
+				String cidade = dados[8];
+				String bairro = dados[9];
+				String complemento = dados[10];
+				String numero = dados[11];
 
-				EmpresaPessoa participante = new EmpresaPessoa(nomeParticipante, email, estado, cidade, bairro, numero,
-						complemento, telefone);
+				EmpresaPessoa participante;
+				
+				if (tipo.equals("PessoaFisica")) {
+					participante = new PessoaFisica(
+							nomeParticipante,
+							documento,
+							extra,
+							email,
+							estado,
+							cidade,
+							bairro,
+							numero, 
+							complemento,
+							telefone);
+				} else {
+					participante = new PessoaJuridica(
+							nomeParticipante,
+							documento,
+							extra,
+							email,
+							estado,
+							cidade,
+							bairro,
+							numero,
+							complemento,
+							telefone);
+				}
 
 				for (CadastroEventos e : eventos) {
 					if (e.getNome().equals(nomeEvento)) {
