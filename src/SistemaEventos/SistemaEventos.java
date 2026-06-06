@@ -16,7 +16,7 @@ public class SistemaEventos {
 
 	public void adicionarEvento(CadastroEventos evento) {
 		eventos.add(evento);
-		System.out.println("Evento cadastrado com sucesso!");
+//		System.out.println("Evento cadastrado com sucesso!");
 	}
 
 	public List<CadastroEventos> listarEvento() {
@@ -27,56 +27,92 @@ public class SistemaEventos {
 		eventos.sort(Comparator.comparing(CadastroEventos::getDataHora));
 	}
 
-	public void mostrarEventosPassados() {
-		LocalDateTime agora = LocalDateTime.now();
+	public String mostrarEventosPassados() {
 
-		for (CadastroEventos e : eventos) {
-			if (e.getDataHora().isBefore(agora)) {
-				System.out.println(e);
-			}
-		}
+	    StringBuilder texto = new StringBuilder();
+
+	    LocalDateTime agora = LocalDateTime.now();
+
+	    for (CadastroEventos e : eventos) {
+
+	        if (e.getDataHora().isBefore(agora)) {
+	            texto.append(e.toString());
+	            texto.append("\n");
+	        }
+	    }
+
+	    return texto.toString();
 	}
+	
+	public String mostrarEventoOcorrendoAgora() {
 
-	public void mostrarEventoOcorrendoAgora() {
-		LocalDateTime agora = LocalDateTime.now();
+	    StringBuilder texto = new StringBuilder();
 
-		for (CadastroEventos e : eventos) {
-			if (e.getDataHora().getHour() == agora.getHour()) {
-				System.out.println("Evento acontecendo agora:");
-				System.out.println(e);
-			} else {
-				System.out.println("Sem eventos ocorrendo no momento!");
-			}
-		}
+	    LocalDateTime agora = LocalDateTime.now();
+
+	    boolean encontrou = false;
+
+	    for (CadastroEventos e : eventos) {
+
+	        if (e.getDataHora().getHour() == agora.getHour()) {
+
+	            texto.append("Evento acontecendo agora:\n");
+	            texto.append(e.toString());
+	            texto.append("\n");
+
+	            encontrou = true;
+	        }
+	    }
+
+	    if (!encontrou) {
+	        texto.append("Sem eventos ocorrendo no momento.");
+	    }
+
+	    return texto.toString();
 	}
-
+	
 	public void salvarEventos() {
-		try (BufferedWriter write = new BufferedWriter(new FileWriter(ARQUIVO))) {
 
-			for (CadastroEventos e : eventos) {
-				write.write(e.toFileString());
-				write.newLine();
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	    File file = new File(ARQUIVO);
+
+	    try (BufferedWriter write =
+	            new BufferedWriter(new FileWriter(file))) {
+
+	        for (CadastroEventos e : eventos) {
+	            write.write(e.toFileString());
+	            write.newLine();
+	        }
+
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
 	}
-
 	public void carregarEventos() {
-		File file = new File(ARQUIVO);
+	    File file = new File(ARQUIVO);
 
-		if (!file.exists())
-			return;
-		try (BufferedReader reader = new BufferedReader(new FileReader(ARQUIVO))) {
-			String linha;
-			while ((linha = reader.readLine()) != null) {
-				eventos.add(CadastroEventos.fromFileString(linha));
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	    if (!file.exists())
+	        return;
+
+	    eventos.clear();
+
+	    try (BufferedReader reader = new BufferedReader(new FileReader(ARQUIVO))) {
+
+	        String linha;
+
+	        while ((linha = reader.readLine()) != null) {
+
+	            CadastroEventos evento =
+	                    CadastroEventos.fromFileString(linha);
+
+	            if (evento != null) {
+	                eventos.add(evento);
+	            }
+	        }
+
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
 	}
-
 	public void salvarParticipante() {
 
 		try (BufferedWriter writer = new BufferedWriter(new FileWriter("participante.data"))) {
@@ -136,7 +172,7 @@ public class SistemaEventos {
 
 				String[] dados = linha.split(";");
 
-				if (dados.length < 10)
+				if (dados.length < 12)
 					continue;
 
 				String nomeEvento = dados[0];

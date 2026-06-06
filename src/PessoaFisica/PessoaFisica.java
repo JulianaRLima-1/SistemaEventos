@@ -23,10 +23,24 @@ public class PessoaFisica extends EmpresaPessoa {
 		return idade;
 	}
 
+//	@Override
+//	public void mostrarDados() {
+//		super.mostrarDados();
+//		System.out.println("CPF: " + cpf);
+//		System.out.println("Idade: " + idade);
+	
 	@Override
-	public void mostrarDados() {
-		super.mostrarDados();
-		System.out.println("CPF: " + cpf);
-		System.out.println("Idade: " + idade);
-	}
-}
+	public String toString() {
+	    return "Pessoa Física" +
+	           "\nNome: " + nome +
+	           "\nCPF: " + cpf +
+	           "\nIdade: " + idade +
+	           "\nEmail: " + email +
+	           "\nTelefone: " + telefone +
+	           "\nUF: " + estado +
+	           "\nCidade: " + cidade +
+	           "\nBairro: " + bairro +
+	           "\nNumero: " + numero +
+	           "\nComplemento: " + complemento;
+
+	}}

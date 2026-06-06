@@ -23,10 +23,23 @@ public class PessoaJuridica extends EmpresaPessoa {
 	}
 
 	@Override
-	public void mostrarDados() {
-		super.mostrarDados();
-		System.out.println("CNPJ: " + cnpj);
-		System.out.println("IE: " + ie);
+//	public void mostrarDados() {
+//		super.mostrarDados();
+//		System.out.println("CNPJ: " + cnpj);
+//  	System.out.println("IE: " + ie);
+	
+	public String toString() {
+	    return "Pessoa Física" +
+		           "\nNome: " + nome +
+		           "\nCNPJ: " + cnpj +
+		           "\nIE: " + ie +
+		           "\nEmail: " + email +
+		           "\nTelefone: " + telefone +
+		           "\nUF: " + estado +
+		           "\nCidade: " + cidade +
+		           "\nBairro: " + bairro +
+		           "\nNumero: " + numero +
+		           "\nComplemento: " + complemento;
 	}
 
 }

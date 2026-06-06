@@ -74,7 +74,7 @@ public class CadastroEventos {
 		return new CadastroEventos(dados[0], dados[1], dados[2], Categorias.valueOf(dados[3]), dados[4],
 				LocalDateTime.parse(dados[5]));
 	}
-
+		
 	@Override
 	public String toString() {
 		return "Evento:" + nome + "\nDescricao:" + descricao + "\nResponsavel:" + responsavel + "\nCategoria:"
